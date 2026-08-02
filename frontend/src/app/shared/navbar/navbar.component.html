@@ -1,0 +1,84 @@
+<!-- Barra superior -->
+<div class="top-bar-marquee">
+    <div class="marquee-content">
+    <span> 🚚 Envíos contra entrega Cali y Jamundí | 🛫 Envíos Nacionales e Internsacionales | 👧 Cabello 100% Natural | 📱 Atención por WhatsApp</span>
+    <span> 🚚 Envíos contra entrega Cali y Jamundí | 🛫 Envíos Nacionales e Internsacionales | 👧 Cabello 100% Natural | 📱 Atención por WhatsApp</span>
+    <span> 🚚 Envíos contra entrega Cali y Jamundí | 🛫 Envíos Nacionales e Internsacionales | 👧 Cabello 100% Natural | 📱 Atención por WhatsApp</span>
+    </div>
+</div>
+
+<nav class="navbar navbar-expand-lg bg-white shadow-sm py-2">
+    <div class="container d-flex align-items-center justify-content-between position-relative">
+        
+        <!-- 1. BOTÓN HAMBURGUESA (Solo visible en celulares y tablets a la izquierda) -->
+        <button class="navbar-toggler border-0 p-2 order-1" type="button" data-bs-toggle="collapse" data-bs-target="#menuExtensiones" aria-controls="menuExtensiones" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <!-- 2. LOGOTIPO CENTRAL (Siempre centrado en PC y en celular) -->
+        <div class="nav-logo order-2 mx-auto position-lg-absolute start-lg-50 translate-lg-middle">
+            <a routerLink="/">
+                <img src="http://localhost:3000/uploads/logo.png" alt="Extensiones Dorani" style="height: 55px; border-radius: 10px; width: auto;">
+            </a>
+        </div>
+
+        <!-- 3. ICONOS RÁPIDOS MÓVILES (Solo se ven a la derecha en celular para no romper el diseño) -->
+        <div class="d-flex align-items-center gap-2 order-3 d-lg-none">
+            <a routerLink="/carrito" class="btn position-relative p-2 text-dark">
+                <i class="bi bi-cart" style="font-size: 1.3rem;"></i>
+                <span *ngIf="totalItems > 0" class="position-absolute top-1 start-100 translate-middle badge rounded-pill" style="background-color: #d96a95; font-size: 0.65rem;">
+                    {{ totalItems }}
+                </span>
+            </a>
+        </div>
+
+        <!-- 4. CONTENIDO DESPLEGABLE (Simétrico en PC, vertical en celular) -->
+        <div class="collapse navbar-collapse order-4 w-100" id="menuExtensiones">
+            
+            <!-- LADO IZQUIERDO (PC) / PARTE SUPERIOR (MÓVIL) -->
+            <div class="nav-left col-lg-4 d-flex flex-column flex-lg-row justify-content-start align-items-center gap-3 pt-3 pt-lg-0">
+                <a routerLink="/" class="text-decoration-none text-dark fw-semibold">Inicio</a>
+                <a routerLink="/catalogo" class="text-decoration-none text-dark fw-semibold">Catálogo</a>
+            </div>
+            
+            <!-- COLUMNA VACÍA EN PC PARA RESERVAR EL ESPACIO DEL LOGO CENTRAL -->
+            <div class="col-lg-4 d-none d-lg-block"></div>
+            
+            <!-- LADO DERECHO (PC) / PARTE INFERIOR (MÓVIL) -->
+            <div class="nav-right col-lg-4 d-flex flex-column flex-lg-row justify-content-end align-items-center gap-3 pt-2 pt-lg-0">
+                <a href="#" class="text-decoration-none text-dark fw-semibold">Nosotros</a>
+                <a href="#" class="text-decoration-none text-dark fw-semibold">Contacto</a>
+                
+                <!-- Carrito exclusivo para vista de PC -->
+                <a routerLink="/carrito" class="btn position-relative d-none d-lg-inline-block text-dark p-1">
+                    <i class="bi bi-cart" style="font-size: 1.3rem;"></i>
+                    <span *ngIf="totalItems > 0" class="position-absolute top-0 start-100 translate-middle badge rounded-pill" style="background-color: #d96a95; font-size: 0.75rem;">
+                        {{ totalItems }}
+                    </span>
+                </a>
+
+                <!-- Bloque de Sesión / Dropdown de Usuario -->
+                <div *ngIf="!estaLogueado" class="w-100 text-center w-lg-auto">
+                    <a routerLink="/login" class="nav-link fw-semibold">Iniciar sesión</a>
+                </div>
+                
+                <div class="dropdown w-100 text-center w-lg-auto" *ngIf="estaLogueado">
+                    <button class="btn btn-link dropdown-toggle text-dark text-decoration-none fw-semibold" data-bs-toggle="dropdown">
+                        Hola {{ usuario?.nombre }}
+                    </button>
+                    <ul class="dropdown-menu dropdown-menu-end text-center text-lg-start">
+                        <li><a class="dropdown-item" routerLink="/perfil">Mi perfil</a></li>
+                        <li *ngIf="usuario?.rol==='admin'">
+                            <a routerLink="/admin" class="dropdown-item">Administración</a>
+                        </li>
+                        <li><hr class="dropdown-divider"></li>
+                        <li><button class="dropdown-item w-100" (click)="cerrarSesion()">Cerrar sesión</button></li>
+                    </ul>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+</nav>

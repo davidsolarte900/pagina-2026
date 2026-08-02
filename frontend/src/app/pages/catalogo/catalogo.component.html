@@ -1,0 +1,14 @@
+<div class="container my-5">
+    <h2 class="text-center mb-5">
+        Nuestro Catálogo
+    </h2>
+    <div class="row g-4">
+        <div
+            class="col-md-4"
+            *ngFor="let producto of productos">
+            <app-product-card
+                [producto]="producto">
+            </app-product-card>
+        </div>
+    </div>
+</div>
