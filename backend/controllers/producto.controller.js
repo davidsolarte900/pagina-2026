@@ -1,11 +1,23 @@
-
 const Producto = require('../models/producto');
+
+// IP de tu servidor AWS
+const URL_BASE_AWS = 'http://100.53.185';
 
 // Obtener todos los productos activos
 const obtenerProductos = async (req, res) => {
     try {
         const productos = await Producto.find({ activo: true });
-        res.json(productos);
+        
+        // Modifica la ruta de la imagen antes de enviarla al frontend
+        const productosConUrl = productos.map(prod => {
+            const prodObj = prod.toObject();
+            if (prodObj.imagen && !prodObj.imagen.startsWith('http')) {
+                prodObj.imagen = `${URL_BASE_AWS}${prodObj.imagen}`;
+            }
+            return prodObj;
+        });
+
+        res.json(productosConUrl);
     } catch (error) {
         res.status(500).json({
             msg: error.message
@@ -22,7 +34,13 @@ const obtenerProducto = async (req, res) => {
                 msg: 'Producto no encontrado'
             });
         }
-        res.json(producto);
+        
+        const prodObj = producto.toObject();
+        if (prodObj.imagen && !prodObj.imagen.startsWith('http')) {
+            prodObj.imagen = `${URL_BASE_AWS}${prodObj.imagen}`;
+        }
+
+        res.json(prodObj);
     } catch (error) {
         res.status(500).json({
             msg: error.message
@@ -30,12 +48,14 @@ const obtenerProducto = async (req, res) => {
     }
 };
 
-// Crear producto y agregar imagen
+// Crear producto y agregar imagen con la URL completa de AWS
 const crearProducto = async (req, res) => {
     try {
+        const nombreArchivo = req.file ? req.file.filename : '';
         const datos = {
             ...req.body,
-            imagen: req.file ? req.file.filename : ''
+            // Guardamos la URL completa apuntando a AWS
+            imagen: nombreArchivo ? `${URL_BASE_AWS}${nombreArchivo}` : ''
         };
         const producto = new Producto(datos);
         await producto.save();
