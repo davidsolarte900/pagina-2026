@@ -21,7 +21,7 @@ const producto = require('./routes/producto.routes');
 connectDb();
 
 // 5. Middlewares globales
-app.use(cors()); // Permite que React/Angular/Vue consuman tu API sin bloqueos
+app.use(cors({ origin: '*' }));
 app.use(express.json());
 app.use('/uploads', express.static(path.join(__dirname, 'uploads'))); // Corregido con path para evitar fallos de rutas
 
