@@ -1,7 +1,7 @@
 const Producto = require('../models/producto');
 
 // IP de tu servidor AWS
-const URL_BASE_AWS = 'http://100.53.185';
+const URL_BASE_AWS = 'http://100.53.185.246';
 
 // Obtener todos los productos activos
 const obtenerProductos = async (req, res) => {
