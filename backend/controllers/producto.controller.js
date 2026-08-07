@@ -47,15 +47,14 @@ const obtenerProducto = async (req, res) => {
         });
     }
 };
-
 // Crear producto y agregar imagen con la URL completa de AWS
 const crearProducto = async (req, res) => {
     try {
         const nombreArchivo = req.file ? req.file.filename : '';
         const datos = {
             ...req.body,
-            // Guardamos la URL completa apuntando a AWS
-            imagen: nombreArchivo ? `${URL_BASE_AWS}${nombreArchivo}` : ''
+            // Ponemos la URL completa directamente aquí para evitar errores con variables externas
+            imagen: nombreArchivo ? `http://100.53.185{nombreArchivo}` : ''
         };
         const producto = new Producto(datos);
         await producto.save();

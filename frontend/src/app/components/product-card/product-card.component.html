@@ -1,9 +1,10 @@
 <div class="card producto shadow h-100" *ngIf="producto">
     
-    <img [src]="'http://localhost:3000/uploads/productos/' + producto.imagen"
+    <img [src]="producto.imagen"
         alt="Producto"
         class="card-img-top"
         style="height: 250px; object-fit: cover;">
+
     <div class="card-body text-center d-flex flex-column justify-content-between">
         <div>
             <h5>{{ producto.nombre }}</h5>
