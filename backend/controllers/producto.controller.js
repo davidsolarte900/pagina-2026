@@ -54,7 +54,7 @@ const crearProducto = async (req, res) => {
         const datos = {
             ...req.body,
             // Ponemos la URL completa directamente aquí para evitar errores con variables externas
-            imagen: nombreArchivo ? `http://100.53.185{nombreArchivo}` : ''
+            imagen: nombreArchivo? `http://100.53.185.246:3000/uploads/${nombreArchivo}`: ''
         };
         const producto = new Producto(datos);
         await producto.save();
